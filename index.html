@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#66bc45">
+  <meta name="description" content="เพาะพันธุ์ปัญญา อะคาเดมี — คลังหนังสืออ่านฟรี (E-Book) คลังวิดีโอการเรียนรู้โครงงานฐานวิจัย และระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop">
+  <meta property="og:title" content="เพาะพันธุ์ปัญญา อะคาเดมี | E-Book · คลังวิดีโอ · ตรวจสอบรายชื่อ">
+  <meta property="og:description" content="แหล่งเรียนรู้โครงงานฐานวิจัย (RBL) หนังสืออ่านฟรี คลังวิดีโอเพาะพันธุ์ปัญญา และตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop">
+  <meta property="og:type" content="website">
+  <title>หนังสืออ่านฟรี | เพาะพันธุ์ปัญญา อะคาเดมี</title>
+
+  <!-- Inline SVG Brand Favicon (Zero external dependency, GitHub Pages ready) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M32 26C29 17 20 12 10 13c2 9 10 15 21 15' fill='%2366bc45'/%3E%3Cpath d='M32 26c3-10 12-16 22-15-2 10-10 16-21 16' fill='%234ea52e'/%3E%3Ccircle cx='25' cy='31' r='3.5' fill='%2366bc45'/%3E%3Ccircle cx='39' cy='35' r='3' fill='%234ea52e'/%3E%3Cpath d='M16 29c3 6 7 9 9 11l-7 13h4.5l4.5-9 3.5 9H35l-4-14c1-4 1-9 1-13' fill='%2366bc45'/%3E%3Cpath d='M48 33c-2.5 4.5-5.5 7-7.5 8.5l6 11.5h-4l-4-8-2.5 8h-3.8l3.5-12c-1-3-1-6-1-9' fill='%234ea52e'/%3E%3C/svg%3E">
+
+  <!-- Fonts matching the original Google Site (Noto Sans Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+
+  <style>
+    /* ==========================================================================
+       1. Design Tokens — Rooted in Original Penpanpanya Academy Google Site
+          Original Accent: #66bc45 | Ink: #1c1c1c | Surface: #ffffff
+       ========================================================================== */
+    :root {
+      --brand-primary: #66bc45;
+      --brand-primary-hover: #55a935;
+      --brand-primary-deep: #34841c;
+      --brand-text-accent: #2c7a1b; /* WCAG AA compliant green on white (>= 5.2:1) */
+      --brand-soft: #eef8ea;
+      --brand-soft-hover: #e2f3dc;
+      --brand-soft-border: #cde8c3;
+      --brand-taupe: #6f655f;
+      --brand-kbank-red: #e31837;
+
+      --ink-primary: #1c1c1c;
+      --ink-secondary: #4e5b50;
+      --ink-muted: #6e7d70;
+
+      --surface-canvas: #f4f8f2;
+      --surface-card: #ffffff;
+      --surface-header: rgba(255, 255, 255, 0.94);
+      --surface-subtle: #f8fbf6;
+
+      --border-subtle: rgba(28, 48, 24, 0.09);
+      --border-strong: rgba(28, 48, 24, 0.16);
+
+      --shadow-header: 0 1px 0 var(--border-subtle), 0 4px 16px -8px rgba(20, 48, 16, 0.08);
+      --shadow-workspace: 0 1px 2px rgba(20, 44, 16, 0.04), 0 12px 32px -14px rgba(24, 62, 18, 0.09);
+      --shadow-modal: 0 24px 60px -12px rgba(15, 32, 14, 0.25), 0 0 0 1px rgba(28, 48, 24, 0.08);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --header-height: 68px;
+      --mobile-nav-height: 69px;
+      --content-max-width: 1380px;
+
+      --font-sans: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. Reset & Base Shell (100dvh Viewport-Fitted App Shell — Zero Double Scroll)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      background-color: var(--surface-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      block-size: 100dvh;
+      min-block-size: 100dvh;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(102, 188, 69, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(102, 188, 69, 0.06) 0%, transparent 36%);
+    }
+
+    /* Skip Link for Keyboard / Screen Reader Accessibility */
+    .skip-link {
+      position: fixed;
+      inset-block-start: -100%;
+      inset-inline-start: 1rem;
+      z-index: 1000;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: var(--brand-primary-deep);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--brand-primary-deep);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. Top Brand & Navigation Header
+       ========================================================================== */
+    .site-header {
+      position: relative;
+      z-index: 30;
+      flex: none;
+      background: var(--surface-card);
+      box-shadow: var(--shadow-header);
+      border-block-start: 3px solid var(--brand-primary);
+    }
+
+    .header-inner {
+      max-inline-size: var(--content-max-width);
+      margin-inline: auto;
+      padding-inline: clamp(0.875rem, 2.2vw, 1.75rem);
+      block-size: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Brand Lockup */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+      padding-block: 0.25rem;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.18s ease;
+    }
+
+    .brand-link:hover {
+      opacity: 0.88;
+    }
+
+    .brand-custom-img {
+      display: none;
+      block-size: 44px;
+      inline-size: auto;
+      max-inline-size: 185px;
+      object-fit: contain;
+    }
+
+    .brand-link.has-custom-logo .brand-custom-img {
+      display: block;
+    }
+
+    .brand-link.has-custom-logo .brand-svg-mark,
+    .brand-link.has-custom-logo .brand-text-group {
+      display: none;
+    }
+
+    .brand-svg-mark {
+      inline-size: 42px;
+      block-size: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.08rem);
+      font-weight: 700;
+      color: var(--brand-taupe);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      margin-block-start: 0.16rem;
+      padding-block-start: 0.16rem;
+      border-block-start: 1px solid rgba(111, 101, 95, 0.22);
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--brand-taupe);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-kbank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #635953;
+    }
+
+    .brand-kbank-dot {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 13px;
+      block-size: 13px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brand-kbank-red);
+      background: #ffffff;
+    }
+
+    .brand-kbank-dot::after {
+      content: "";
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+    }
+
+    /* ==========================================================================
+       4. Single Semantic Navigation Tree
+          - Wide (>= 768px): Centered inline navigation with Anchor Positioning underline
+          - Narrow (< 768px): Ergonomic fixed bottom tab bar with safe-area padding
+       ========================================================================== */
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-list {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Animated active indicator via CSS Anchor Positioning (Modern Web Guidance) */
+    .nav-list::before {
+      content: "";
+      position: absolute;
+      position-anchor: --active-nav;
+      inset-block-start: calc(anchor(self-end) + 4px);
+      inset-inline-start: calc(anchor(self-start) + 12px);
+      inset-inline-end: calc(anchor(self-end) + 12px);
+      block-size: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-primary);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-list::before {
+        transition: inset 0.24s var(--ease-out);
+      }
+    }
+
+    @media (forced-colors: active) {
+      .nav-list::before {
+        background: CanvasText;
+      }
+    }
+
+    .nav-item {
+      flex: none;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-pill);
+      color: var(--ink-primary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--brand-soft);
+      color: var(--brand-text-accent);
+    }
+
+    .nav-link[aria-current="page"] {
+      anchor-name: --active-nav;
+      background-color: var(--brand-soft);
+      color: var(--brand-text-accent);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      inline-size: 18px;
+      block-size: 18px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: color 0.16s ease, transform 0.2s var(--ease-out);
+    }
+
+    .nav-link:hover .nav-icon,
+    .nav-link[aria-current="page"] .nav-icon {
+      color: var(--brand-primary-deep);
+    }
+
+    /* Fallback when CSS Anchor Positioning is not supported */
+    @supports not (position-anchor: --active-nav) {
+      .nav-list::before {
+        content: none;
+      }
+
+      .nav-link[aria-current="page"]::after {
+        content: "";
+        position: absolute;
+        inset-inline: 14px;
+        inset-block-end: -6px;
+        border-block-end: 3px solid var(--brand-primary);
+        border-radius: var(--radius-pill);
+      }
+
+      @media (forced-colors: active) {
+        .nav-link[aria-current="page"]::after {
+          border-block-end-color: CanvasText;
+        }
+      }
+    }
+
+    /* Header Right Utility Buttons */
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      min-inline-size: 38px;
+      block-size: 38px;
+      padding-inline: 0.62rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand-soft-border);
+      color: var(--brand-text-accent);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn svg {
+      inline-size: 17px;
+      block-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.is-active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .icon-btn.is-active:hover {
+      background: var(--brand-primary-hover);
+      color: #ffffff;
+    }
+
+    .icon-btn.is-spinning svg {
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       5. Main Layout & Contextual Hero Strip
+       ========================================================================== */
+    .app-main {
+      flex: 1;
+      min-block-size: 0;
+      display: flex;
+      flex-direction: column;
+      max-inline-size: var(--content-max-width);
+      inline-size: 100%;
+      margin-inline: auto;
+      padding: 0.85rem clamp(0.875rem, 2.2vw, 1.75rem) 1rem;
+      gap: 0.75rem;
+      transition: padding 0.22s var(--ease-out), gap 0.22s var(--ease-out);
+    }
+
+    /* Context Strip (Collapsible in Focus Mode) */
+    .context-strip-wrapper {
+      display: grid;
+      grid-template-rows: 1fr;
+      flex: none;
+      transition: grid-template-rows 0.26s var(--ease-out), opacity 0.2s ease, margin 0.26s var(--ease-out);
+    }
+
+    body.is-focus-mode .context-strip-wrapper {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-block-end: -0.75rem;
+      pointer-events: none;
+    }
+
+    body.is-focus-mode .app-main {
+      padding-block-start: 0.5rem;
+      padding-block-end: 0.65rem;
+    }
+
+    .context-strip-inner {
+      overflow: hidden;
+    }
+
+    .context-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(105deg, #ffffff 0%, #f5fbf2 72%, #ebf7e5 100%);
+      border: 1px solid var(--brand-soft-border);
+      box-shadow: 0 2px 10px -6px rgba(46, 125, 30, 0.14);
+    }
+
+    .context-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .context-badge {
+      display: grid;
+      place-items: center;
+      inline-size: 42px;
+      block-size: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-deep) 100%);
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -6px rgba(78, 165, 46, 0.65);
+    }
+
+    .context-badge svg {
+      inline-size: 21px;
+      block-size: 21px;
+    }
+
+    .context-copy {
+      min-inline-size: 0;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-size: clamp(1.08rem, 0.92rem + 0.65vw, 1.38rem);
+      font-weight: 700;
+      color: var(--brand-text-accent);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      margin: 0.12rem 0 0;
+      font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.88rem);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .context-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.44rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand-soft-border);
+      color: var(--brand-text-accent);
+    }
+
+    .tool-btn svg {
+      inline-size: 15px;
+      block-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn.primary-link {
+      border-color: var(--brand-soft-border);
+      color: var(--brand-text-accent);
+    }
+
+    /* Offline Notice Banner */
+    .offline-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .offline-banner.is-visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       6. Persistent Multi-Panel Workspace Frame (Keep-Alive Lazy Iframes)
+       ========================================================================== */
+    .workspace-shell {
+      position: relative;
+      flex: 1;
+      min-block-size: 0;
+      container-type: inline-size;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-workspace);
+      overflow: hidden;
+    }
+
+    .app-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-card);
+    }
+
+    .app-panel[hidden] {
+      display: none;
+    }
+
+    .app-iframe {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+      background: #ffffff;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .app-panel.is-loaded .app-iframe {
+      opacity: 1;
+    }
+
+    /* Branded Skeleton Loading Overlay */
+    .panel-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1rem, 3vw, 2rem);
+      background: #ffffff;
+      overflow: hidden;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+
+    .app-panel.is-loaded .panel-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      margin-block-end: 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-soft-border);
+    }
+
+    .loader-status-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .loader-spinner {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(102, 188, 69, 0.28);
+      border-block-start-color: var(--brand-primary-deep);
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .loader-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-text-accent);
+    }
+
+    .loader-slow-tip {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .panel-loader.is-slow .loader-slow-tip {
+      display: flex;
+    }
+
+    .loader-direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--brand-primary-deep);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .loader-direct-link:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    /* Shimmer Skeleton Grids matching each Apps Script Layout */
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #eff4ed 25%, #e4eee0 50%, #eff4ed 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.45s ease-in-out infinite;
+      border-radius: var(--radius-sm);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton-shimmer,
+      .loader-spinner,
+      .icon-btn.is-spinning svg {
+        animation: none;
+      }
+    }
+
+    .skeleton-bar-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-block-end: 1.35rem;
+    }
+
+    .skeleton-search {
+      flex: 1;
+      max-inline-size: 420px;
+      block-size: 40px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skeleton-chip {
+      inline-size: 96px;
+      block-size: 40px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skeleton-grid-books {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skeleton-book-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .skeleton-book-cover {
+      aspect-ratio: 3 / 4;
+      inline-size: 100%;
+    }
+
+    .skeleton-grid-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skeleton-video-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .skeleton-video-thumb {
+      aspect-ratio: 16 / 9;
+      inline-size: 100%;
+    }
+
+    .skeleton-line {
+      block-size: 13px;
+      inline-size: 100%;
+    }
+
+    .skeleton-line.short {
+      inline-size: 62%;
+    }
+
+    .skeleton-cert-box {
+      max-inline-size: 640px;
+      margin-inline: auto;
+      inline-size: 100%;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       7. Native Modal Dialog (Light-Dismiss with closedby="any" + Safari Fallback)
+       ========================================================================== */
+    dialog.info-dialog {
+      inline-size: min(92dvw, 540px);
+      max-block-size: 86dvh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+
+    dialog.info-dialog::backdrop {
+      background: rgba(16, 30, 14, 0.45);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.35rem;
+      background: linear-gradient(100deg, #ffffff 0%, #eff8eb 100%);
+      border-block-end: 1px solid var(--brand-soft-border);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--brand-text-accent);
+    }
+
+    .dialog-close-btn {
+      display: grid;
+      place-items: center;
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dialog-close-btn:hover {
+      background: var(--brand-soft);
+      color: var(--brand-text-accent);
+    }
+
+    .dialog-body {
+      padding: 1.25rem 1.35rem;
+      overflow-y: auto;
+      max-block-size: calc(86dvh - 125px);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .dialog-body p {
+      margin: 0;
+    }
+
+    .dialog-card-list {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .dialog-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dialog-menu-item strong {
+      display: block;
+      color: var(--ink-primary);
+      font-size: 0.9rem;
+    }
+
+    .dialog-menu-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .dialog-direct-a {
+      flex-shrink: 0;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--brand-soft-border);
+      color: var(--brand-text-accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .dialog-direct-a:hover {
+      background: var(--brand-soft);
+    }
+
+    .shortcut-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--ink-primary);
+      box-shadow: 0 1px 0 var(--border-subtle);
+    }
+
+    .dialog-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.35rem;
+      border-block-start: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .dialog-ok-btn {
+      padding: 0.46rem 1.15rem;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--brand-primary-deep);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .dialog-ok-btn:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    /* ==========================================================================
+       8. Responsive Breakpoints (Tablet & Mobile Bottom Navigation)
+       ========================================================================== */
+    @container (max-width: 560px) {
+      .skeleton-grid-books {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skeleton-grid-videos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .tool-btn span {
+        display: none;
+      }
+
+      .tool-btn {
+        padding: 0.46rem 0.56rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --header-height: 58px;
+      }
+
+      /* Dock the single semantic <nav> cleanly to the bottom as a mobile app bar */
+      .primary-nav {
+        position: fixed;
+        inset-inline: 0;
+        inset-block-end: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-block-start: 1px solid var(--border-subtle);
+        box-shadow: 0 -4px 20px -8px rgba(20, 44, 16, 0.14);
+        padding: 0.35rem 0.5rem max(0.45rem, env(safe-area-inset-bottom));
+      }
+
+      .nav-list {
+        inline-size: 100%;
+        justify-content: space-around;
+        gap: 0.25rem;
+      }
+
+      .nav-list::before {
+        content: none;
+      }
+
+      .nav-item {
+        flex: 1;
+      }
+
+      .nav-link {
+        inline-size: 100%;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.2rem;
+        padding: 0.42rem 0.35rem;
+        border-radius: var(--radius-md);
+        font-size: 0.74rem;
+        text-align: center;
+      }
+
+      .nav-link[aria-current="page"]::after {
+        display: none;
+      }
+
+      .nav-icon {
+        inline-size: 20px;
+        block-size: 20px;
+      }
+
+      /* Reserve exact space for bottom mobile nav */
+      .app-main {
+        padding: 0.5rem 0 0;
+        gap: 0.5rem;
+        padding-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+      }
+
+      body.is-focus-mode .app-main {
+        padding-block-start: 0;
+        padding-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+      }
+
+      .context-strip-wrapper {
+        padding-inline: 0.65rem;
+      }
+
+      .context-strip {
+        padding: 0.6rem 0.85rem;
+        border-radius: var(--radius-md);
+      }
+
+      .context-badge {
+        inline-size: 34px;
+        block-size: 34px;
+        border-radius: 9px;
+      }
+
+      .context-badge svg {
+        inline-size: 18px;
+        block-size: 18px;
+      }
+
+      .page-subtitle {
+        display: none;
+      }
+
+      .workspace-shell {
+        border-radius: 0;
+        border-inline: 0;
+        border-block-end: 0;
+        box-shadow: none;
+      }
+
+      .icon-btn .btn-label {
+        display: none;
+      }
+
+      .icon-btn {
+        padding-inline: 0;
+        inline-size: 36px;
+        block-size: 36px;
+      }
+
+      .brand-svg-mark {
+        inline-size: 35px;
+        block-size: 37px;
+      }
+
+      .brand-title {
+        font-size: 0.9rem;
+      }
+
+      .brand-subrow {
+        margin-block-start: 0.08rem;
+        padding-block-start: 0.08rem;
+      }
+    }
+
+    /* Toast feedback */
+    .toast-status {
+      position: fixed;
+      inset-inline-start: 50%;
+      inset-block-end: 1.25rem;
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-pill);
+      background: #1f2e1d;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.2s ease, transform 0.22s var(--ease-out);
+    }
+
+    .toast-status.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 767px) {
+      .toast-status {
+        inset-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 0.75rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- ========================================================================
+       Top Header + Single Semantic Navigation
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Brand Identity: Penpanpanya Academy / KBank -->
+      <a href="#e-book" class="brand-link" id="brandHomeLink" aria-label="เพาะพันธุ์ปัญญา อะคาเดมี กลับสู่หน้าหนังสืออ่านฟรี">
+        <img class="brand-custom-img" id="brandCustomImg" alt="เพาะพันธุ์ปัญญา อะคาเดมี">
+
+        <!-- Faithful vector brand emblem inspired by the original Penpanpanya Academy logo -->
+        <svg class="brand-svg-mark" viewBox="0 0 64 66" fill="none" aria-hidden="true">
+          <!-- Left Leaf -->
+          <path d="M31.5 25.5C28.5 14 18 7.5 6.5 9.2C9.5 19.5 19 26.2 31.2 26.5" fill="#66bc45"/>
+          <path d="M9.5 11.2C17.2 13.5 24 18.2 30.2 24.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+          <!-- Right Leaf -->
+          <path d="M32.5 25C35.8 12.2 46.8 5.5 58 7.2C54.8 18.2 45 25.2 32.8 25.5" fill="#4ea52e"/>
+          <path d="M55 9.2C47.2 11.8 40.5 16.8 33.8 24" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.55"/>
+          <!-- Sprout Stem & Larger Figure (Left) -->
+          <circle cx="24" cy="31" r="4.2" fill="#66bc45"/>
+          <path d="M11.5 27.5C15.5 34 20.5 38.2 23.2 40.5L13.5 59.5H19.4L25.4 47.2L30.2 59.5H35.5L29.6 41.2C31.5 36.2 32.2 30.5 32.2 24.5H29.4C29.4 30 28.4 34.4 26.4 37.8C23.5 36 18.6 32.2 15 26.2L11.5 27.5Z" fill="#66bc45"/>
+          <!-- Smaller Figure (Right) -->
+          <circle cx="40.5" cy="36.2" r="3.4" fill="#4ea52e"/>
+          <path d="M52 33.4C48.5 38.8 44.5 42.2 42 44.2L50.2 59.5H45L40.4 50.2L36.8 59.5H32.5L36.8 45.2C34.8 42.2 33.6 38.5 32.2 33.8L34.8 32.8C36 36.8 37.2 39.8 39.2 41.6C42 39.8 45.6 36.8 48.8 32.2L52 33.4Z" fill="#4ea52e"/>
+        </svg>
+
+        <span class="brand-text-group">
+          <span class="brand-title">เพาะพันธุ์ปัญญา อะคาเดมี</span>
+          <span class="brand-subrow">
+            <span class="brand-subtitle">PPPY Academy</span>
+            <span class="brand-kbank-badge" aria-label="KBank">
+              <span>KBank</span>
+              <span class="brand-kbank-dot" aria-hidden="true"></span>
+            </span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Single Semantic Primary Navigation (Inline on Desktop/Tablet, Bottom Dock on Mobile) -->
+      <nav class="primary-nav" aria-label="เมนูหลัก">
+        <ul class="nav-list" id="primaryNavList">
+          <li class="nav-item">
+            <a href="#e-book" class="nav-link" data-page="e-book" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                <path d="M8 7h8"/>
+                <path d="M8 11h6"/>
+              </svg>
+              <span>หนังสืออ่านฟรี</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#video" class="nav-link" data-page="video">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="5" rx="2.5"/>
+                <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>คลังวิดีโอ</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#cert_check" class="nav-link" data-page="cert_check">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="m16 11 2 2 4-4"/>
+              </svg>
+              <span>ตรวจสอบรายชื่อ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Right Controls -->
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="focusModeBtn" aria-pressed="false" title="สลับโหมดเต็มจอ (Alt + F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <span class="btn-label" id="focusBtnLabel">เต็มจอ</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openInfoBtn" aria-haspopup="dialog" title="เกี่ยวกับเว็บไซต์และวิธีใช้งาน">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          <span class="btn-label">ข้อมูล</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Main Application Shell
+       ======================================================================== -->
+  <main class="app-main" id="workspace">
+    <!-- Offline Detection Banner -->
+    <div class="offline-banner" id="offlineBanner" role="status" aria-live="polite">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m2 2 20 20"/>
+        <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+        <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+        <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+        <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+        <path d="M5 13a10 10 0 0 1 5.24-2.76"/>
+        <line x1="12" x2="12.01" y1="20" y2="20"/>
+      </svg>
+      <span>ขณะนี้ไม่ได้เชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบสัญญาณเพื่อโหลดเนื้อหาจากระบบ</span>
+    </div>
+
+    <!-- Compact Collapsible Contextual Heading Strip -->
+    <section class="context-strip-wrapper" aria-label="หัวข้อและเครื่องมือของหน้าปัจจุบัน">
+      <div class="context-strip-inner">
+        <div class="context-strip">
+          <div class="context-meta">
+            <div class="context-badge" id="contextBadge" aria-hidden="true"></div>
+            <div class="context-copy">
+              <h1 class="page-heading" id="pageHeading">หนังสืออ่านฟรี</h1>
+              <p class="page-subtitle" id="pageSubtitle">คลังหนังสืออิเล็กทรอนิกส์ (E-Book) โครงการเพาะพันธุ์ปัญญา และโครงงานฐานวิจัย</p>
+            </div>
+          </div>
+
+          <div class="context-tools">
+            <button type="button" class="tool-btn" id="reloadBtn" title="โหลดข้อมูลหน้านี้ใหม่ (Alt + R)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <path d="M21 3v6h-6"/>
+              </svg>
+              <span>รีเฟรช</span>
+            </button>
+
+            <a href="https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tool-btn primary-link"
+               id="externalLinkBtn"
+               title="เปิดหน้าต่างระบบนี้ในแท็บใหม่">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/>
+                <path d="M10 14 21 3"/>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+              <span>เปิดแท็บใหม่</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Multi-Panel Iframe Workspace (Lazy-Load + Keep-Alive Caching) -->
+    <section class="workspace-shell" aria-label="พื้นที่แสดงเนื้อหาจากระบบเพาะพันธุ์ปัญญา">
+
+      <!-- Panel 1: E-Book -->
+      <div class="app-panel" id="panel-e-book" data-panel="e-book">
+        <div class="panel-loader" id="loader-e-book" role="status" aria-live="polite">
+          <div class="loader-status">
+            <div class="loader-status-left">
+              <span class="loader-spinner" aria-hidden="true"></span>
+              <span class="loader-text">กำลังโหลดคลังหนังสืออ่านฟรี (E-Book)...</span>
+            </div>
+            <div class="loader-slow-tip">
+              <span>หากโหลดนานหรือติดสิทธิ์เบราว์เซอร์:</span>
+              <a class="loader-direct-link" target="_blank" rel="noopener noreferrer"
+                 href="https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec">
+                เปิดในแท็บใหม่ ↗
+              </a>
+            </div>
+          </div>
+          <div class="skeleton-bar-row" aria-hidden="true">
+            <div class="skeleton-shimmer skeleton-search"></div>
+            <div class="skeleton-shimmer skeleton-chip"></div>
+            <div class="skeleton-shimmer skeleton-chip"></div>
+          </div>
+          <div class="skeleton-grid-books" aria-hidden="true">
+            <div class="skeleton-book-card"><div class="skeleton-shimmer skeleton-book-cover"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-book-card"><div class="skeleton-shimmer skeleton-book-cover"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-book-card"><div class="skeleton-shimmer skeleton-book-cover"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-book-card"><div class="skeleton-shimmer skeleton-book-cover"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-book-card"><div class="skeleton-shimmer skeleton-book-cover"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-book-card"><div class="skeleton-shimmer skeleton-book-cover"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+          </div>
+        </div>
+        <iframe
+          class="app-iframe"
+          id="iframe-e-book"
+          title="หนังสืออ่านฟรี — เพาะพันธุ์ปัญญา อะคาเดมี"
+          allow="fullscreen; clipboard-write"
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="eager">
+        </iframe>
+      </div>
+
+      <!-- Panel 2: Video -->
+      <div class="app-panel" id="panel-video" data-panel="video" hidden>
+        <div class="panel-loader" id="loader-video" role="status" aria-live="polite">
+          <div class="loader-status">
+            <div class="loader-status-left">
+              <span class="loader-spinner" aria-hidden="true"></span>
+              <span class="loader-text">กำลังโหลดคลังวิดีโอเพาะพันธุ์ปัญญา...</span>
+            </div>
+            <div class="loader-slow-tip">
+              <span>หากโหลดนานหรือติดสิทธิ์เบราว์เซอร์:</span>
+              <a class="loader-direct-link" target="_blank" rel="noopener noreferrer"
+                 href="https://script.google.com/macros/s/AKfycbw_r3P3RWt30hWST55YfoIxnRKo--g1A9u7vNo1RmBIraz4c_94yY17C2cft7Qk4JhVGw/exec">
+                เปิดในแท็บใหม่ ↗
+              </a>
+            </div>
+          </div>
+          <div class="skeleton-bar-row" aria-hidden="true">
+            <div class="skeleton-shimmer skeleton-search"></div>
+            <div class="skeleton-shimmer skeleton-chip"></div>
+          </div>
+          <div class="skeleton-grid-videos" aria-hidden="true">
+            <div class="skeleton-video-card"><div class="skeleton-shimmer skeleton-video-thumb"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-video-card"><div class="skeleton-shimmer skeleton-video-thumb"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-video-card"><div class="skeleton-shimmer skeleton-video-thumb"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-video-card"><div class="skeleton-shimmer skeleton-video-thumb"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-video-card"><div class="skeleton-shimmer skeleton-video-thumb"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+            <div class="skeleton-video-card"><div class="skeleton-shimmer skeleton-video-thumb"></div><div class="skeleton-shimmer skeleton-line"></div><div class="skeleton-shimmer skeleton-line short"></div></div>
+          </div>
+        </div>
+        <iframe
+          class="app-iframe"
+          id="iframe-video"
+          title="คลังวิดีโอเพาะพันธุ์ปัญญา"
+          allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write"
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <!-- Panel 3: Cert Check -->
+      <div class="app-panel" id="panel-cert_check" data-panel="cert_check" hidden>
+        <div class="panel-loader" id="loader-cert_check" role="status" aria-live="polite">
+          <div class="loader-status">
+            <div class="loader-status-left">
+              <span class="loader-spinner" aria-hidden="true"></span>
+              <span class="loader-text">กำลังโหลดระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop...</span>
+            </div>
+            <div class="loader-slow-tip">
+              <span>หากโหลดนานหรือติดสิทธิ์เบราว์เซอร์:</span>
+              <a class="loader-direct-link" target="_blank" rel="noopener noreferrer"
+                 href="https://script.google.com/macros/s/AKfycbxi1z9SyyYdf_iRQzljnu3zamNLwwa7k89QYlmIEGZSSI_RaXYhJWm-NIlNJdJLL0Qa/exec">
+                เปิดในแท็บใหม่ ↗
+              </a>
+            </div>
+          </div>
+          <div class="skeleton-cert-box" aria-hidden="true">
+            <div class="skeleton-shimmer skeleton-line short"></div>
+            <div class="skeleton-shimmer" style="block-size: 46px; border-radius: 10px;"></div>
+            <div class="skeleton-shimmer" style="block-size: 42px; inline-size: 160px; border-radius: 999px;"></div>
+            <div class="skeleton-shimmer" style="block-size: 120px; border-radius: 12px; margin-block-start: 0.5rem;"></div>
+          </div>
+        </div>
+        <iframe
+          class="app-iframe"
+          id="iframe-cert_check"
+          title="ระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop"
+          allow="fullscreen; clipboard-write"
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Native Modal Dialog: About & Direct Links (closedby="any" + Safari fallback)
+       ======================================================================== -->
+  <dialog class="info-dialog" id="infoDialog" closedby="any" aria-labelledby="infoDialogTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="infoDialogTitle">เกี่ยวกับ เพาะพันธุ์ปัญญา อะคาเดมี</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="ปิดหน้าต่าง">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <p>
+        ศูนย์รวมสื่อการเรียนรู้โครงงานฐานวิจัย (Research-Based Learning) ของโครงการ
+        <strong>เพาะพันธุ์ปัญญา อะคาเดมี (KBank)</strong> ออกแบบใหม่ให้รองรับการใช้งานบนทุกอุปกรณ์
+        สลับเมนูได้ทันทีโดยไม่รีโหลดหน้าเว็บ และจดจำตำแหน่งเดิมในแต่ละเมนู
+      </p>
+
+      <div class="dialog-card-list">
+        <div class="dialog-menu-item">
+          <div>
+            <strong>1. หนังสืออ่านฟรี (E-Book)</strong>
+            <span>คลังหนังสืออิเล็กทรอนิกส์และเอกสารประกอบโครงงานฐานวิจัย</span>
+          </div>
+          <a class="dialog-direct-a" target="_blank" rel="noopener noreferrer"
+             href="https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec">เปิดตรง ↗</a>
+        </div>
+
+        <div class="dialog-menu-item">
+          <div>
+            <strong>2. คลังวิดีโอเพาะพันธุ์ปัญญา</strong>
+            <span>ชุดวิดีโอ Workshop การสอนและฝึกทักษะคิดเพื่อทำโครงงานฐานวิจัย</span>
+          </div>
+          <a class="dialog-direct-a" target="_blank" rel="noopener noreferrer"
+             href="https://script.google.com/macros/s/AKfycbw_r3P3RWt30hWST55YfoIxnRKo--g1A9u7vNo1RmBIraz4c_94yY17C2cft7Qk4JhVGw/exec">เปิดตรง ↗</a>
+        </div>
+
+        <div class="dialog-menu-item">
+          <div>
+            <strong>3. ตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop</strong>
+            <span>ระบบค้นหาและตรวจสอบรายชื่อผู้เข้าร่วมกิจกรรมอบรมออนไลน์</span>
+          </div>
+          <a class="dialog-direct-a" target="_blank" rel="noopener noreferrer"
+             href="https://script.google.com/macros/s/AKfycbxi1z9SyyYdf_iRQzljnu3zamNLwwa7k89QYlmIEGZSSI_RaXYhJWm-NIlNJdJLL0Qa/exec">เปิดตรง ↗</a>
+        </div>
+      </div>
+
+      <div class="shortcut-grid" aria-label="คีย์ลัดการใช้งาน">
+        <span><kbd>Alt</kbd> + <kbd>1</kbd> หนังสืออ่านฟรี</span>
+        <span><kbd>Alt</kbd> + <kbd>2</kbd> คลังวิดีโอ</span>
+        <span><kbd>Alt</kbd> + <kbd>3</kbd> ตรวจสอบรายชื่อ</span>
+        <span><kbd>Alt</kbd> + <kbd>R</kbd> รีเฟรช</span>
+        <span><kbd>Alt</kbd> + <kbd>F</kbd> โหมดเต็มจอ</span>
+      </div>
+
+      <p style="font-size: 0.82rem; color: var(--ink-muted);">
+        คำแนะนำ: หากใช้งานผ่านโหมดไม่ระบุตัวตน (Incognito/Private) หรือ Safari ที่ปิดคุกกี้บุคคลที่สาม
+        แล้วเนื้อหาแสดงผลไม่ครบ สามารถกดปุ่ม <strong>“เปิดแท็บใหม่”</strong> มุมขวาบนของพื้นที่เนื้อหาได้ทันที
+      </p>
+    </div>
+
+    <div class="dialog-footer">
+      <span>เพาะพันธุ์ปัญญา อะคาเดมี · KBank</span>
+      <form method="dialog">
+        <button type="submit" class="dialog-ok-btn">เข้าใจแล้ว</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Subtle Status Toast -->
+  <div class="toast-status" id="toastStatus" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ========================================================================
+         APP_CONFIG — แก้ไขลิงก์ Google Apps Script หรือเพิ่มโลโก้ไฟล์ภาพได้ตรงนี้
+         ======================================================================== */
+      const APP_CONFIG = {
+        siteName: 'เพาะพันธุ์ปัญญา อะคาเดมี',
+        // หากต้องการใช้ไฟล์โลโก้ภาพจริง (เช่น "./logo.png" บน GitHub Pages) ให้ใส่พาธที่นี่
+        logoUrl: '',
+        defaultPage: 'e-book',
+        slowLoadThresholdMs: 9000,
+        pages: {
+          'e-book': {
+            id: 'e-book',
+            aliases: ['ebook', 'books', 'home', ''],
+            navLabel: 'หนังสืออ่านฟรี',
+            heading: 'หนังสืออ่านฟรี',
+            subtitle: 'คลังหนังสืออิเล็กทรอนิกส์ (E-Book) โครงการเพาะพันธุ์ปัญญา และโครงงานฐานวิจัย',
+            url: 'https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec',
+            iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>`
+          },
+          'video': {
+            id: 'video',
+            aliases: ['videos', 'vdo', 'workshop'],
+            navLabel: 'คลังวิดีโอ',
+            heading: 'คลังวิดีโอเพาะพันธุ์ปัญญา',
+            subtitle: 'สื่อวิดีโอการเรียนรู้และ Workshop กระบวนการทำโครงงานฐานวิจัย (RBL)',
+            url: 'https://script.google.com/macros/s/AKfycbw_r3P3RWt30hWST55YfoIxnRKo--g1A9u7vNo1RmBIraz4c_94yY17C2cft7Qk4JhVGw/exec',
+            iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2.5"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none"/></svg>`
+          },
+          'cert_check': {
+            id: 'cert_check',
+            aliases: ['cert', 'check', 'certificate', 'participants'],
+            navLabel: 'ตรวจสอบรายชื่อ',
+            heading: 'ระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop',
+            subtitle: 'ค้นหาข้อมูลและตรวจสอบสถานะการเข้าร่วมกิจกรรม Online Workshop',
+            url: 'https://script.google.com/macros/s/AKfycbxi1z9SyyYdf_iRQzljnu3zamNLwwa7k89QYlmIEGZSSI_RaXYhJWm-NIlNJdJLL0Qa/exec',
+            iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>`
+          }
+        }
+      };
+
+      /* DOM References */
+      const navLinks = Array.from(document.querySelectorAll('.nav-link[data-page]'));
+      const panels = new Map(
+        Array.from(document.querySelectorAll('.app-panel[data-panel]'))
+          .map(el => [el.dataset.panel, el])
+      );
+      const pageHeading = document.getElementById('pageHeading');
+      const pageSubtitle = document.getElementById('pageSubtitle');
+      const contextBadge = document.getElementById('contextBadge');
+      const externalLinkBtn = document.getElementById('externalLinkBtn');
+      const reloadBtn = document.getElementById('reloadBtn');
+      const focusModeBtn = document.getElementById('focusModeBtn');
+      const focusBtnLabel = document.getElementById('focusBtnLabel');
+      const openInfoBtn = document.getElementById('openInfoBtn');
+      const infoDialog = document.getElementById('infoDialog');
+      const offlineBanner = document.getElementById('offlineBanner');
+      const toastStatus = document.getElementById('toastStatus');
+      const brandHomeLink = document.getElementById('brandHomeLink');
+      const brandCustomImg = document.getElementById('brandCustomImg');
+
+      /* Runtime State */
+      let activePageId = null;
+      const initializedPages = new Set();
+      const slowTimers = new Map();
+      let toastTimer = null;
+
+      /* Optional Custom Logo Image Override */
+      if (APP_CONFIG.logoUrl && APP_CONFIG.logoUrl.trim()) {
+        brandCustomImg.src = APP_CONFIG.logoUrl.trim();
+        brandCustomImg.addEventListener('load', () => {
+          brandHomeLink.classList.add('has-custom-logo');
+        });
+      }
+
+      /* Helpers */
+      function showToast(message) {
+        toastStatus.textContent = message;
+        toastStatus.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastStatus.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      function resolvePageId(rawHash) {
+        const cleaned = (rawHash || '')
+          .replace(/^#\/?/, '')
+          .trim()
+          .toLowerCase();
+
+        if (APP_CONFIG.pages[cleaned]) return cleaned;
+
+        for (const [id, page] of Object.entries(APP_CONFIG.pages)) {
+          if (page.aliases.includes(cleaned)) return id;
+        }
+        return APP_CONFIG.defaultPage;
+      }
+
+      function startLoadWatch(pageId) {
+        const panel = panels.get(pageId);
+        const loader = document.getElementById(`loader-${pageId}`);
+        if (!panel || !loader) return;
+
+        panel.classList.remove('is-loaded');
+        loader.classList.remove('is-slow');
+
+        clearTimeout(slowTimers.get(pageId));
+        const timer = setTimeout(() => {
+          if (!panel.classList.contains('is-loaded')) {
+            loader.classList.add('is-slow');
+          }
+        }, APP_CONFIG.slowLoadThresholdMs);
+        slowTimers.set(pageId, timer);
+      }
+
+      function markPageLoaded(pageId) {
+        const panel = panels.get(pageId);
+        const loader = document.getElementById(`loader-${pageId}`);
+        clearTimeout(slowTimers.get(pageId));
+        if (panel) panel.classList.add('is-loaded');
+        if (loader) loader.classList.remove('is-slow');
+      }
+
+      function ensureIframeLoaded(pageId, forceReload = false) {
+        const page = APP_CONFIG.pages[pageId];
+        const iframe = document.getElementById(`iframe-${pageId}`);
+        if (!page || !iframe) return;
+
+        if (!iframe.dataset.boundLoad) {
+          iframe.addEventListener('load', () => {
+            if (iframe.getAttribute('src')) {
+              markPageLoaded(pageId);
+            }
+          });
+          iframe.dataset.boundLoad = 'true';
+        }
+
+        if (!initializedPages.has(pageId) || forceReload) {
+          initializedPages.add(pageId);
+          startLoadWatch(pageId);
+
+          if (forceReload) {
+            // Bust browser iframe cache cleanly on manual reload
+            const sep = page.url.includes('?') ? '&' : '?';
+            iframe.src = `${page.url}${sep}_reload=${Date.now()}`;
+          } else {
+            iframe.src = page.url;
+          }
+        }
+      }
+
+      function activatePage(pageId, { updateHash = true } = {}) {
+        const targetId = APP_CONFIG.pages[pageId] ? pageId : APP_CONFIG.defaultPage;
+        const page = APP_CONFIG.pages[targetId];
+        if (!page) return;
+
+        activePageId = targetId;
+
+        // 1. Update semantic navigation current-page state
+        for (const link of navLinks) {
+          const isCurrent = link.dataset.page === targetId;
+          if (isCurrent) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+
+        // 2. Toggle persistent keep-alive panels
+        for (const [id, panel] of panels.entries()) {
+          const isTarget = id === targetId;
+          panel.hidden = !isTarget;
+        }
+
+        // 3. Update contextual header & metadata
+        pageHeading.textContent = page.heading;
+        pageSubtitle.textContent = page.subtitle;
+        contextBadge.innerHTML = page.iconSvg;
+        externalLinkBtn.href = page.url;
+        document.title = `${page.heading} | ${APP_CONFIG.siteName}`;
+
+        // 4. Sync URL hash for bookmarking / direct sharing on GitHub Pages
+        const targetHash = `#${targetId}`;
+        if (updateHash && window.location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+
+        // 5. Lazy-load Apps Script iframe on first visit (keeps state alive afterward)
+        ensureIframeLoaded(targetId, false);
+      }
+
+      /* Navigation Clicks */
+      for (const link of navLinks) {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          const pageId = link.dataset.page;
+          if (pageId === activePageId) {
+            showToast(`กำลังแสดงหน้า ${APP_CONFIG.pages[pageId].navLabel}`);
+            return;
+          }
+          activatePage(pageId, { updateHash: true });
+        });
+      }
+
+      brandHomeLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        activatePage(APP_CONFIG.defaultPage, { updateHash: true });
+      });
+
+      /* Hash Routing (Back/Forward & Direct Deep Links like #video or #cert_check) */
+      window.addEventListener('hashchange', () => {
+        const nextId = resolvePageId(window.location.hash);
+        if (nextId !== activePageId) {
+          activatePage(nextId, { updateHash: false });
+        }
+      });
+
+      /* Reload Active Panel */
+      reloadBtn.addEventListener('click', () => {
+        if (!activePageId) return;
+        reloadBtn.classList.add('is-spinning');
+        ensureIframeLoaded(activePageId, true);
+        showToast(`กำลังโหลด ${APP_CONFIG.pages[activePageId].navLabel} ใหม่...`);
+        setTimeout(() => reloadBtn.classList.remove('is-spinning'), 900);
+      });
+
+      /* Focus Mode Toggle (Maximizes reading/watching area) */
+      function toggleFocusMode(forceState) {
+        const next = typeof forceState === 'boolean'
+          ? forceState
+          : !document.body.classList.contains('is-focus-mode');
+
+        document.body.classList.toggle('is-focus-mode', next);
+        focusModeBtn.classList.toggle('is-active', next);
+        focusModeBtn.setAttribute('aria-pressed', String(next));
+        focusBtnLabel.textContent = next ? 'ปกติ' : 'เต็มจอ';
+        showToast(next ? 'เปิดโหมดเต็มจอ (ขยายพื้นที่แสดงผล)' : 'กลับสู่โหมดแสดงผลปกติ');
+      }
+
+      focusModeBtn.addEventListener('click', () => toggleFocusMode());
+
+      /* Info Dialog — Native showModal() + Light-Dismiss Fallback for Safari */
+      openInfoBtn.addEventListener('click', () => {
+        if (typeof infoDialog.showModal === 'function') {
+          infoDialog.showModal();
+        }
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        infoDialog.addEventListener('click', (event) => {
+          if (event.target !== infoDialog) return;
+          const rect = infoDialog.getBoundingClientRect();
+          const isInside = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (!isInside) infoDialog.close();
+        });
+      }
+
+      /* Keyboard Shortcuts (Alt+1/2/3, Alt+R, Alt+F) */
+      window.addEventListener('keydown', (event) => {
+        if (!event.altKey || event.ctrlKey || event.metaKey) return;
+        const key = event.key.toLowerCase();
+        if (key === '1') {
+          event.preventDefault();
+          activatePage('e-book');
+        } else if (key === '2') {
+          event.preventDefault();
+          activatePage('video');
+        } else if (key === '3') {
+          event.preventDefault();
+          activatePage('cert_check');
+        } else if (key === 'r') {
+          event.preventDefault();
+          reloadBtn.click();
+        } else if (key === 'f') {
+          event.preventDefault();
+          toggleFocusMode();
+        }
+      });
+
+      /* Network Status Monitoring */
+      function syncOnlineStatus() {
+        offlineBanner.classList.toggle('is-visible', !navigator.onLine);
+      }
+      window.addEventListener('online', () => {
+        syncOnlineStatus();
+        showToast('กลับมาเชื่อมต่ออินเทอร์เน็ตแล้ว');
+      });
+      window.addEventListener('offline', syncOnlineStatus);
+      syncOnlineStatus();
+
+      /* Initial Boot */
+      activatePage(resolvePageId(window.location.hash), { updateHash: false });
+    })();
+  </script>
+</body>
+</html>
