@@ -1,17 +1,32 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#66bc45">
-  <meta name="description" content="เพาะพันธุ์ปัญญา อะคาเดมี — คลังหนังสืออ่านฟรี (E-Book) คลังวิดีโอการเรียนรู้โครงงานฐานวิจัย และระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#66bc45" id="themeColorMeta">
+  <meta name="description" content="เพาะพันธุ์ปัญญา อะคาเดมี — คลังหนังสืออิเล็กทรอนิกส์ (E-Book) คลังวิดีโอเพาะพันธุ์ปัญญา และระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop">
   <meta property="og:title" content="เพาะพันธุ์ปัญญา อะคาเดมี | E-Book · คลังวิดีโอ · ตรวจสอบรายชื่อ">
-  <meta property="og:description" content="แหล่งเรียนรู้โครงงานฐานวิจัย (RBL) หนังสืออ่านฟรี คลังวิดีโอเพาะพันธุ์ปัญญา และตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop">
+  <meta property="og:description" content="แหล่งเรียนรู้โครงการเพาะพันธุ์ปัญญา หนังสืออ่านฟรี คลังวิดีโอ และตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop">
+  <meta property="og:image" content="https://pppyacademy.github.io/main/pppyacademy_logo.png">
   <meta property="og:type" content="website">
   <title>หนังสืออ่านฟรี | เพาะพันธุ์ปัญญา อะคาเดมี</title>
 
-  <!-- Inline SVG Brand Favicon (Zero external dependency, GitHub Pages ready) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M32 26C29 17 20 12 10 13c2 9 10 15 21 15' fill='%2366bc45'/%3E%3Cpath d='M32 26c3-10 12-16 22-15-2 10-10 16-21 16' fill='%234ea52e'/%3E%3Ccircle cx='25' cy='31' r='3.5' fill='%2366bc45'/%3E%3Ccircle cx='39' cy='35' r='3' fill='%234ea52e'/%3E%3Cpath d='M16 29c3 6 7 9 9 11l-7 13h4.5l4.5-9 3.5 9H35l-4-14c1-4 1-9 1-13' fill='%2366bc45'/%3E%3Cpath d='M48 33c-2.5 4.5-5.5 7-7.5 8.5l6 11.5h-4l-4-8-2.5 8h-3.8l3.5-12c-1-3-1-6-1-9' fill='%234ea52e'/%3E%3C/svg%3E">
+  <!-- Prevent flash of wrong theme before CSS paints -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('pppy_theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://pppyacademy.github.io/main/pppyacademy_logo.png">
 
   <!-- Fonts matching the original Google Site (Noto Sans Thai) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,19 +37,18 @@
 
   <style>
     /* ==========================================================================
-       1. Design Tokens — Rooted in Original Penpanpanya Academy Google Site
-          Original Accent: #66bc45 | Ink: #1c1c1c | Surface: #ffffff
+       1. Design Tokens — Penpanpanya Academy Brand (#66bc45) · Light & Dark Mode
        ========================================================================== */
     :root {
+      color-scheme: light dark;
+
+      /* Light Mode Palette (Default) */
       --brand-primary: #66bc45;
       --brand-primary-hover: #55a935;
       --brand-primary-deep: #34841c;
-      --brand-text-accent: #2c7a1b; /* WCAG AA compliant green on white (>= 5.2:1) */
+      --brand-text-accent: #2c7a1b;
       --brand-soft: #eef8ea;
-      --brand-soft-hover: #e2f3dc;
       --brand-soft-border: #cde8c3;
-      --brand-taupe: #6f655f;
-      --brand-kbank-red: #e31837;
 
       --ink-primary: #1c1c1c;
       --ink-secondary: #4e5b50;
@@ -42,15 +56,25 @@
 
       --surface-canvas: #f4f8f2;
       --surface-card: #ffffff;
-      --surface-header: rgba(255, 255, 255, 0.94);
       --surface-subtle: #f8fbf6;
+      --surface-context: linear-gradient(105deg, #ffffff 0%, #f5fbf2 72%, #ebf7e5 100%);
+      --surface-nav-mobile: rgba(255, 255, 255, 0.96);
 
       --border-subtle: rgba(28, 48, 24, 0.09);
       --border-strong: rgba(28, 48, 24, 0.16);
 
       --shadow-header: 0 1px 0 var(--border-subtle), 0 4px 16px -8px rgba(20, 48, 16, 0.08);
       --shadow-workspace: 0 1px 2px rgba(20, 44, 16, 0.04), 0 12px 32px -14px rgba(24, 62, 18, 0.09);
-      --shadow-modal: 0 24px 60px -12px rgba(15, 32, 14, 0.25), 0 0 0 1px rgba(28, 48, 24, 0.08);
+      --shadow-context: 0 2px 10px -6px rgba(46, 125, 30, 0.14);
+
+      --skeleton-base: #eff4ed;
+      --skeleton-highlight: #e4eee0;
+
+      --canvas-glow-1: rgba(102, 188, 69, 0.08);
+      --canvas-glow-2: rgba(102, 188, 69, 0.05);
+
+      --toast-bg: #1f2e1d;
+      --toast-ink: #ffffff;
 
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -63,10 +87,53 @@
 
       --font-sans: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      accent-color: var(--brand-primary);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      --brand-primary: #66bc45;
+      --brand-primary-hover: #7ad058;
+      --brand-primary-deep: #5ab13a;
+      --brand-text-accent: #8be068;
+      --brand-soft: rgba(102, 188, 69, 0.15);
+      --brand-soft-border: rgba(126, 212, 93, 0.28);
+
+      --ink-primary: #eef3ee;
+      --ink-secondary: #b4c2b6;
+      --ink-muted: #8a998c;
+
+      --surface-canvas: #0f1410;
+      --surface-card: #161d17;
+      --surface-subtle: #1c251d;
+      --surface-context: linear-gradient(105deg, #182119 0%, #162218 70%, #1a2c1c 100%);
+      --surface-nav-mobile: rgba(22, 29, 23, 0.96);
+
+      --border-subtle: rgba(210, 238, 206, 0.1);
+      --border-strong: rgba(210, 238, 206, 0.18);
+
+      --shadow-header: 0 1px 0 var(--border-subtle), 0 6px 20px -8px rgba(0, 0, 0, 0.55);
+      --shadow-workspace: 0 2px 6px rgba(0, 0, 0, 0.3), 0 16px 36px -14px rgba(0, 0, 0, 0.6);
+      --shadow-context: 0 4px 14px -8px rgba(0, 0, 0, 0.45);
+
+      --skeleton-base: #1d261e;
+      --skeleton-highlight: #263328;
+
+      --canvas-glow-1: rgba(102, 188, 69, 0.1);
+      --canvas-glow-2: rgba(102, 188, 69, 0.06);
+
+      --toast-bg: #e7f4e4;
+      --toast-ink: #132112;
     }
 
     /* ==========================================================================
-       2. Reset & Base Shell (100dvh Viewport-Fitted App Shell — Zero Double Scroll)
+       2. Base Layout (100dvh App Shell — Zero Double Scrollbar)
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -92,11 +159,11 @@
       block-size: 100dvh;
       min-block-size: 100dvh;
       background-image:
-        radial-gradient(circle at 0% 0%, rgba(102, 188, 69, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 100% 0%, rgba(102, 188, 69, 0.06) 0%, transparent 36%);
+        radial-gradient(circle at 0% 0%, var(--canvas-glow-1) 0%, transparent 42%),
+        radial-gradient(circle at 100% 0%, var(--canvas-glow-2) 0%, transparent 36%);
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Skip Link for Keyboard / Screen Reader Accessibility */
     .skip-link {
       position: fixed;
       inset-block-start: -100%;
@@ -108,7 +175,7 @@
       color: #ffffff;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .skip-link:focus {
@@ -116,7 +183,7 @@
     }
 
     :focus-visible {
-      outline: 2.5px solid var(--brand-primary-deep);
+      outline: 2.5px solid var(--brand-primary);
       outline-offset: 2px;
     }
 
@@ -135,6 +202,7 @@
       background: var(--surface-card);
       box-shadow: var(--shadow-header);
       border-block-start: 3px solid var(--brand-primary);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .header-inner {
@@ -148,106 +216,59 @@
       gap: 1rem;
     }
 
-    /* Brand Lockup */
+    /* Official Brand Logo */
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       text-decoration: none;
       color: inherit;
       flex-shrink: 0;
-      padding-block: 0.25rem;
-      border-radius: var(--radius-sm);
-      transition: opacity 0.18s ease;
+      padding: 0.24rem 0.5rem;
+      margin-inline-start: -0.5rem;
+      border-radius: var(--radius-md);
+      transition: background-color 0.2s ease, opacity 0.18s ease;
     }
 
     .brand-link:hover {
-      opacity: 0.88;
+      opacity: 0.9;
     }
 
-    .brand-custom-img {
-      display: none;
+    /* Clean light pill backdrop in Dark Mode so the official PNG logo stays crisp & legible */
+    :root[data-theme="dark"] .brand-link {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.28rem 0.68rem;
+      margin-inline-start: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-logo-img {
+      display: block;
       block-size: 44px;
       inline-size: auto;
-      max-inline-size: 185px;
+      max-inline-size: 190px;
       object-fit: contain;
     }
 
-    .brand-link.has-custom-logo .brand-custom-img {
-      display: block;
+    .brand-fallback-text {
+      display: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brand-text-accent);
     }
 
-    .brand-link.has-custom-logo .brand-svg-mark,
-    .brand-link.has-custom-logo .brand-text-group {
+    .brand-link.is-logo-fallback .brand-logo-img {
       display: none;
     }
 
-    .brand-svg-mark {
-      inline-size: 42px;
-      block-size: 44px;
-      flex-shrink: 0;
-    }
-
-    .brand-text-group {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-title {
-      font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.08rem);
-      font-weight: 700;
-      color: var(--brand-taupe);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-subrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      margin-block-start: 0.16rem;
-      padding-block-start: 0.16rem;
-      border-block-start: 1px solid rgba(111, 101, 95, 0.22);
-    }
-
-    .brand-subtitle {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--brand-taupe);
-      letter-spacing: 0.01em;
-    }
-
-    .brand-kbank-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #635953;
-    }
-
-    .brand-kbank-dot {
-      display: inline-grid;
-      place-items: center;
-      inline-size: 13px;
-      block-size: 13px;
-      border-radius: 50%;
-      border: 1.5px solid var(--brand-kbank-red);
-      background: #ffffff;
-    }
-
-    .brand-kbank-dot::after {
-      content: "";
-      inline-size: 6px;
-      block-size: 6px;
-      border-radius: 50%;
-      background: var(--brand-primary);
+    .brand-link.is-logo-fallback .brand-fallback-text {
+      display: inline;
     }
 
     /* ==========================================================================
-       4. Single Semantic Navigation Tree
-          - Wide (>= 768px): Centered inline navigation with Anchor Positioning underline
-          - Narrow (< 768px): Ergonomic fixed bottom tab bar with safe-area padding
+       4. Single Semantic Primary Navigation
+          - Wide (>= 768px): Centered inline links with Anchor Positioning indicator
+          - Narrow (< 768px): Fixed bottom tab bar with safe-area padding
        ========================================================================== */
     .primary-nav {
       display: flex;
@@ -265,7 +286,6 @@
       padding: 0;
     }
 
-    /* Animated active indicator via CSS Anchor Positioning (Modern Web Guidance) */
     .nav-list::before {
       content: "";
       position: absolute;
@@ -300,7 +320,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.52rem 1rem;
+      padding: 0.52rem 1.05rem;
       border-radius: var(--radius-pill);
       color: var(--ink-primary);
       font-size: 0.95rem;
@@ -327,15 +347,14 @@
       block-size: 18px;
       flex-shrink: 0;
       color: var(--ink-muted);
-      transition: color 0.16s ease, transform 0.2s var(--ease-out);
+      transition: color 0.16s ease;
     }
 
     .nav-link:hover .nav-icon,
     .nav-link[aria-current="page"] .nav-icon {
-      color: var(--brand-primary-deep);
+      color: var(--brand-text-accent);
     }
 
-    /* Fallback when CSS Anchor Positioning is not supported */
     @supports not (position-anchor: --active-nav) {
       .nav-list::before {
         content: none;
@@ -357,69 +376,55 @@
       }
     }
 
-    /* Header Right Utility Buttons */
+    /* Header Right: Dark Mode Toggle */
     .header-actions {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       flex-shrink: 0;
     }
 
-    .icon-btn {
+    .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      min-inline-size: 38px;
+      gap: 0.45rem;
+      min-inline-size: 40px;
       block-size: 38px;
-      padding-inline: 0.62rem;
+      padding-inline: 0.85rem;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-subtle);
-      background: var(--surface-card);
-      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
       font-size: 0.84rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
     }
 
-    .icon-btn:hover {
+    .theme-toggle-btn:hover {
       background: var(--brand-soft);
       border-color: var(--brand-soft-border);
       color: var(--brand-text-accent);
     }
 
-    .icon-btn:active {
-      transform: scale(0.97);
+    .theme-toggle-btn:active {
+      transform: scale(0.96);
     }
 
-    .icon-btn svg {
+    .theme-toggle-btn svg {
       inline-size: 17px;
       block-size: 17px;
       flex-shrink: 0;
     }
 
-    .icon-btn.is-active {
-      background: var(--brand-primary);
-      border-color: var(--brand-primary);
-      color: #ffffff;
-    }
+    .theme-toggle-btn .icon-sun { display: none; }
+    .theme-toggle-btn .icon-moon { display: block; }
 
-    .icon-btn.is-active:hover {
-      background: var(--brand-primary-hover);
-      color: #ffffff;
-    }
-
-    .icon-btn.is-spinning svg {
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    :root[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; color: #f6c453; }
+    :root[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 
     /* ==========================================================================
-       5. Main Layout & Contextual Hero Strip
+       5. Main Layout & Contextual Heading Strip
        ========================================================================== */
     .app-main {
       flex: 1;
@@ -431,43 +436,20 @@
       margin-inline: auto;
       padding: 0.85rem clamp(0.875rem, 2.2vw, 1.75rem) 1rem;
       gap: 0.75rem;
-      transition: padding 0.22s var(--ease-out), gap 0.22s var(--ease-out);
-    }
-
-    /* Context Strip (Collapsible in Focus Mode) */
-    .context-strip-wrapper {
-      display: grid;
-      grid-template-rows: 1fr;
-      flex: none;
-      transition: grid-template-rows 0.26s var(--ease-out), opacity 0.2s ease, margin 0.26s var(--ease-out);
-    }
-
-    body.is-focus-mode .context-strip-wrapper {
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-block-end: -0.75rem;
-      pointer-events: none;
-    }
-
-    body.is-focus-mode .app-main {
-      padding-block-start: 0.5rem;
-      padding-block-end: 0.65rem;
-    }
-
-    .context-strip-inner {
-      overflow: hidden;
     }
 
     .context-strip {
+      flex: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       padding: 0.78rem 1.15rem;
       border-radius: var(--radius-lg);
-      background: linear-gradient(105deg, #ffffff 0%, #f5fbf2 72%, #ebf7e5 100%);
+      background: var(--surface-context);
       border: 1px solid var(--brand-soft-border);
-      box-shadow: 0 2px 10px -6px rgba(46, 125, 30, 0.14);
+      box-shadow: var(--shadow-context);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .context-meta {
@@ -486,7 +468,7 @@
       background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-deep) 100%);
       color: #ffffff;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px -6px rgba(78, 165, 46, 0.65);
+      box-shadow: 0 6px 14px -6px rgba(78, 165, 46, 0.55);
     }
 
     .context-badge svg {
@@ -526,15 +508,14 @@
     .tool-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.36rem;
-      padding: 0.44rem 0.78rem;
+      gap: 0.38rem;
+      padding: 0.46rem 0.85rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
-      background: #ffffff;
+      background: var(--surface-card);
       color: var(--ink-secondary);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      text-decoration: none;
       white-space: nowrap;
       transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
@@ -551,9 +532,12 @@
       flex-shrink: 0;
     }
 
-    .tool-btn.primary-link {
-      border-color: var(--brand-soft-border);
-      color: var(--brand-text-accent);
+    .tool-btn.is-spinning svg {
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     /* Offline Notice Banner */
@@ -569,6 +553,12 @@
       color: #92400e;
       font-size: 0.85rem;
       font-weight: 500;
+    }
+
+    :root[data-theme="dark"] .offline-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
     }
 
     .offline-banner.is-visible {
@@ -588,6 +578,7 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-workspace);
       overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .app-panel {
@@ -607,9 +598,9 @@
       inline-size: 100%;
       block-size: 100%;
       border: 0;
-      background: #ffffff;
+      background: var(--surface-card);
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.26s ease;
     }
 
     .app-panel.is-loaded .app-iframe {
@@ -624,9 +615,9 @@
       display: flex;
       flex-direction: column;
       padding: clamp(1rem, 3vw, 2rem);
-      background: #ffffff;
+      background: var(--surface-card);
       overflow: hidden;
-      transition: opacity 0.26s ease, visibility 0.26s ease;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
 
     .app-panel.is-loaded .panel-loader {
@@ -659,7 +650,7 @@
       block-size: 20px;
       border-radius: 50%;
       border: 2.5px solid rgba(102, 188, 69, 0.28);
-      border-block-start-color: var(--brand-primary-deep);
+      border-block-start-color: var(--brand-primary);
       animation: spin 0.8s linear infinite;
       flex-shrink: 0;
     }
@@ -673,7 +664,7 @@
     .loader-slow-tip {
       display: none;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
       font-size: 0.82rem;
       color: var(--ink-secondary);
@@ -683,26 +674,22 @@
       display: flex;
     }
 
-    .loader-direct-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.32rem 0.7rem;
+    .loader-retry-btn {
+      padding: 0.34rem 0.78rem;
+      border: 0;
       border-radius: var(--radius-pill);
       background: var(--brand-primary-deep);
       color: #ffffff;
       font-size: 0.8rem;
       font-weight: 600;
-      text-decoration: none;
     }
 
-    .loader-direct-link:hover {
+    .loader-retry-btn:hover {
       background: var(--brand-primary-hover);
     }
 
-    /* Shimmer Skeleton Grids matching each Apps Script Layout */
     .skeleton-shimmer {
-      background: linear-gradient(90deg, #eff4ed 25%, #e4eee0 50%, #eff4ed 75%);
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-highlight) 50%, var(--skeleton-base) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.45s ease-in-out infinite;
       border-radius: var(--radius-sm);
@@ -716,7 +703,7 @@
     @media (prefers-reduced-motion: reduce) {
       .skeleton-shimmer,
       .loader-spinner,
-      .icon-btn.is-spinning svg {
+      .tool-btn.is-spinning svg {
         animation: none;
       }
     }
@@ -802,171 +789,7 @@
     }
 
     /* ==========================================================================
-       7. Native Modal Dialog (Light-Dismiss with closedby="any" + Safari Fallback)
-       ========================================================================== */
-    dialog.info-dialog {
-      inline-size: min(92dvw, 540px);
-      max-block-size: 86dvh;
-      margin: auto;
-      padding: 0;
-      border: 0;
-      border-radius: var(--radius-lg);
-      background: var(--surface-card);
-      color: var(--ink-primary);
-      box-shadow: var(--shadow-modal);
-      overflow: hidden;
-    }
-
-    dialog.info-dialog::backdrop {
-      background: rgba(16, 30, 14, 0.45);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-    }
-
-    .dialog-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.1rem 1.35rem;
-      background: linear-gradient(100deg, #ffffff 0%, #eff8eb 100%);
-      border-block-end: 1px solid var(--brand-soft-border);
-    }
-
-    .dialog-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--brand-text-accent);
-    }
-
-    .dialog-close-btn {
-      display: grid;
-      place-items: center;
-      inline-size: 34px;
-      block-size: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: #ffffff;
-      color: var(--ink-secondary);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .dialog-close-btn:hover {
-      background: var(--brand-soft);
-      color: var(--brand-text-accent);
-    }
-
-    .dialog-body {
-      padding: 1.25rem 1.35rem;
-      overflow-y: auto;
-      max-block-size: calc(86dvh - 125px);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-    }
-
-    .dialog-body p {
-      margin: 0;
-    }
-
-    .dialog-card-list {
-      display: grid;
-      gap: 0.6rem;
-    }
-
-    .dialog-menu-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.7rem 0.9rem;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .dialog-menu-item strong {
-      display: block;
-      color: var(--ink-primary);
-      font-size: 0.9rem;
-    }
-
-    .dialog-menu-item span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
-
-    .dialog-direct-a {
-      flex-shrink: 0;
-      padding: 0.35rem 0.7rem;
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      border: 1px solid var(--brand-soft-border);
-      color: var(--brand-text-accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .dialog-direct-a:hover {
-      background: var(--brand-soft);
-    }
-
-    .shortcut-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 0.85rem;
-      padding: 0.75rem 0.9rem;
-      border-radius: var(--radius-md);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-    }
-
-    kbd {
-      display: inline-block;
-      padding: 0.1rem 0.42rem;
-      border-radius: 5px;
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      color: var(--ink-primary);
-      box-shadow: 0 1px 0 var(--border-subtle);
-    }
-
-    .dialog-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1.35rem;
-      border-block-start: 1px solid var(--border-subtle);
-      background: var(--surface-subtle);
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-
-    .dialog-ok-btn {
-      padding: 0.46rem 1.15rem;
-      border: 0;
-      border-radius: var(--radius-pill);
-      background: var(--brand-primary-deep);
-      color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .dialog-ok-btn:hover {
-      background: var(--brand-primary-hover);
-    }
-
-    /* ==========================================================================
-       8. Responsive Breakpoints (Tablet & Mobile Bottom Navigation)
+       7. Responsive Breakpoints (Tablet & Mobile Bottom Navigation)
        ========================================================================== */
     @container (max-width: 560px) {
       .skeleton-grid-books {
@@ -984,7 +807,7 @@
       }
 
       .tool-btn {
-        padding: 0.46rem 0.56rem;
+        padding: 0.48rem 0.58rem;
       }
     }
 
@@ -993,17 +816,16 @@
         --header-height: 58px;
       }
 
-      /* Dock the single semantic <nav> cleanly to the bottom as a mobile app bar */
       .primary-nav {
         position: fixed;
         inset-inline: 0;
         inset-block-end: 0;
         z-index: 40;
-        background: rgba(255, 255, 255, 0.96);
+        background: var(--surface-nav-mobile);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border-block-start: 1px solid var(--border-subtle);
-        box-shadow: 0 -4px 20px -8px rgba(20, 44, 16, 0.14);
+        box-shadow: 0 -4px 20px -8px rgba(0, 0, 0, 0.16);
         padding: 0.35rem 0.5rem max(0.45rem, env(safe-area-inset-bottom));
       }
 
@@ -1041,23 +863,14 @@
         block-size: 20px;
       }
 
-      /* Reserve exact space for bottom mobile nav */
       .app-main {
         padding: 0.5rem 0 0;
         gap: 0.5rem;
         padding-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
       }
 
-      body.is-focus-mode .app-main {
-        padding-block-start: 0;
-        padding-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
-      }
-
-      .context-strip-wrapper {
-        padding-inline: 0.65rem;
-      }
-
       .context-strip {
+        margin-inline: 0.65rem;
         padding: 0.6rem 0.85rem;
         border-radius: var(--radius-md);
       }
@@ -1084,28 +897,19 @@
         box-shadow: none;
       }
 
-      .icon-btn .btn-label {
+      .brand-logo-img {
+        block-size: 34px;
+        max-inline-size: 155px;
+      }
+
+      .theme-toggle-btn .theme-label {
         display: none;
       }
 
-      .icon-btn {
+      .theme-toggle-btn {
         padding-inline: 0;
-        inline-size: 36px;
+        inline-size: 38px;
         block-size: 36px;
-      }
-
-      .brand-svg-mark {
-        inline-size: 35px;
-        block-size: 37px;
-      }
-
-      .brand-title {
-        font-size: 0.9rem;
-      }
-
-      .brand-subrow {
-        margin-block-start: 0.08rem;
-        padding-block-start: 0.08rem;
       }
     }
 
@@ -1118,13 +922,13 @@
       z-index: 60;
       padding: 0.52rem 1rem;
       border-radius: var(--radius-pill);
-      background: #1f2e1d;
-      color: #ffffff;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
       font-size: 0.84rem;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
       transition: opacity 0.2s ease, transform 0.22s var(--ease-out);
     }
 
@@ -1144,45 +948,25 @@
   <a class="skip-link" href="#workspace">ข้ามไปยังเนื้อหาหลัก</a>
 
   <!-- ========================================================================
-       Top Header + Single Semantic Navigation
+       Top Header + Single Semantic Navigation + Dark Mode Toggle
        ======================================================================== -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- Brand Identity: Penpanpanya Academy / KBank -->
+      <!-- Official Penpanpanya Academy Logo -->
       <a href="#e-book" class="brand-link" id="brandHomeLink" aria-label="เพาะพันธุ์ปัญญา อะคาเดมี กลับสู่หน้าหนังสืออ่านฟรี">
-        <img class="brand-custom-img" id="brandCustomImg" alt="เพาะพันธุ์ปัญญา อะคาเดมี">
-
-        <!-- Faithful vector brand emblem inspired by the original Penpanpanya Academy logo -->
-        <svg class="brand-svg-mark" viewBox="0 0 64 66" fill="none" aria-hidden="true">
-          <!-- Left Leaf -->
-          <path d="M31.5 25.5C28.5 14 18 7.5 6.5 9.2C9.5 19.5 19 26.2 31.2 26.5" fill="#66bc45"/>
-          <path d="M9.5 11.2C17.2 13.5 24 18.2 30.2 24.8" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
-          <!-- Right Leaf -->
-          <path d="M32.5 25C35.8 12.2 46.8 5.5 58 7.2C54.8 18.2 45 25.2 32.8 25.5" fill="#4ea52e"/>
-          <path d="M55 9.2C47.2 11.8 40.5 16.8 33.8 24" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.55"/>
-          <!-- Sprout Stem & Larger Figure (Left) -->
-          <circle cx="24" cy="31" r="4.2" fill="#66bc45"/>
-          <path d="M11.5 27.5C15.5 34 20.5 38.2 23.2 40.5L13.5 59.5H19.4L25.4 47.2L30.2 59.5H35.5L29.6 41.2C31.5 36.2 32.2 30.5 32.2 24.5H29.4C29.4 30 28.4 34.4 26.4 37.8C23.5 36 18.6 32.2 15 26.2L11.5 27.5Z" fill="#66bc45"/>
-          <!-- Smaller Figure (Right) -->
-          <circle cx="40.5" cy="36.2" r="3.4" fill="#4ea52e"/>
-          <path d="M52 33.4C48.5 38.8 44.5 42.2 42 44.2L50.2 59.5H45L40.4 50.2L36.8 59.5H32.5L36.8 45.2C34.8 42.2 33.6 38.5 32.2 33.8L34.8 32.8C36 36.8 37.2 39.8 39.2 41.6C42 39.8 45.6 36.8 48.8 32.2L52 33.4Z" fill="#4ea52e"/>
-        </svg>
-
-        <span class="brand-text-group">
-          <span class="brand-title">เพาะพันธุ์ปัญญา อะคาเดมี</span>
-          <span class="brand-subrow">
-            <span class="brand-subtitle">PPPY Academy</span>
-            <span class="brand-kbank-badge" aria-label="KBank">
-              <span>KBank</span>
-              <span class="brand-kbank-dot" aria-hidden="true"></span>
-            </span>
-          </span>
-        </span>
+        <img
+          class="brand-logo-img"
+          id="brandLogoImg"
+          src="https://pppyacademy.github.io/main/pppyacademy_logo.png"
+          alt="เพาะพันธุ์ปัญญา อะคาเดมี"
+          decoding="async"
+          fetchpriority="high">
+        <span class="brand-fallback-text">เพาะพันธุ์ปัญญา อะคาเดมี</span>
       </a>
 
-      <!-- Single Semantic Primary Navigation (Inline on Desktop/Tablet, Bottom Dock on Mobile) -->
+      <!-- Single Semantic Navigation (Inline Desktop / Fixed Bottom Bar Mobile) -->
       <nav class="primary-nav" aria-label="เมนูหลัก">
-        <ul class="nav-list" id="primaryNavList">
+        <ul class="nav-list">
           <li class="nav-item">
             <a href="#e-book" class="nav-link" data-page="e-book" aria-current="page">
               <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1215,25 +999,24 @@
         </ul>
       </nav>
 
-      <!-- Header Right Controls -->
+      <!-- Dark / Light Mode Toggle -->
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="focusModeBtn" aria-pressed="false" title="สลับโหมดเต็มจอ (Alt + F)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
-            <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
-            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
-            <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false" title="สลับโหมดสว่าง / โหมดมืด (Alt + D)">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
-          <span class="btn-label" id="focusBtnLabel">เต็มจอ</span>
-        </button>
-
-        <button type="button" class="icon-btn" id="openInfoBtn" aria-haspopup="dialog" title="เกี่ยวกับเว็บไซต์และวิธีใช้งาน">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 16v-4"/>
-            <path d="M12 8h.01"/>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
           </svg>
-          <span class="btn-label">ข้อมูล</span>
+          <span class="theme-label" id="themeBtnLabel">โหมดมืด</span>
         </button>
       </div>
     </div>
@@ -1257,42 +1040,24 @@
       <span>ขณะนี้ไม่ได้เชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบสัญญาณเพื่อโหลดเนื้อหาจากระบบ</span>
     </div>
 
-    <!-- Compact Collapsible Contextual Heading Strip -->
-    <section class="context-strip-wrapper" aria-label="หัวข้อและเครื่องมือของหน้าปัจจุบัน">
-      <div class="context-strip-inner">
-        <div class="context-strip">
-          <div class="context-meta">
-            <div class="context-badge" id="contextBadge" aria-hidden="true"></div>
-            <div class="context-copy">
-              <h1 class="page-heading" id="pageHeading">หนังสืออ่านฟรี</h1>
-              <p class="page-subtitle" id="pageSubtitle">คลังหนังสืออิเล็กทรอนิกส์ (E-Book) โครงการเพาะพันธุ์ปัญญา และโครงงานฐานวิจัย</p>
-            </div>
-          </div>
-
-          <div class="context-tools">
-            <button type="button" class="tool-btn" id="reloadBtn" title="โหลดข้อมูลหน้านี้ใหม่ (Alt + R)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-                <path d="M21 3v6h-6"/>
-              </svg>
-              <span>รีเฟรช</span>
-            </button>
-
-            <a href="https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="tool-btn primary-link"
-               id="externalLinkBtn"
-               title="เปิดหน้าต่างระบบนี้ในแท็บใหม่">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h6v6"/>
-                <path d="M10 14 21 3"/>
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              </svg>
-              <span>เปิดแท็บใหม่</span>
-            </a>
-          </div>
+    <!-- Contextual Page Heading Strip -->
+    <section class="context-strip" aria-label="หัวข้อของหน้าปัจจุบัน">
+      <div class="context-meta">
+        <div class="context-badge" id="contextBadge" aria-hidden="true"></div>
+        <div class="context-copy">
+          <h1 class="page-heading" id="pageHeading">หนังสืออ่านฟรี</h1>
+          <p class="page-subtitle" id="pageSubtitle">คลังหนังสืออิเล็กทรอนิกส์ (E-Book) โครงการเพาะพันธุ์ปัญญา</p>
         </div>
+      </div>
+
+      <div class="context-tools">
+        <button type="button" class="tool-btn" id="reloadBtn" title="โหลดข้อมูลหน้านี้ใหม่ (Alt + R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+          <span>รีเฟรช</span>
+        </button>
       </div>
     </section>
 
@@ -1308,11 +1073,8 @@
               <span class="loader-text">กำลังโหลดคลังหนังสืออ่านฟรี (E-Book)...</span>
             </div>
             <div class="loader-slow-tip">
-              <span>หากโหลดนานหรือติดสิทธิ์เบราว์เซอร์:</span>
-              <a class="loader-direct-link" target="_blank" rel="noopener noreferrer"
-                 href="https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec">
-                เปิดในแท็บใหม่ ↗
-              </a>
+              <span>ใช้เวลานานกว่าปกติ:</span>
+              <button type="button" class="loader-retry-btn" data-retry="e-book">ลองโหลดใหม่</button>
             </div>
           </div>
           <div class="skeleton-bar-row" aria-hidden="true">
@@ -1348,11 +1110,8 @@
               <span class="loader-text">กำลังโหลดคลังวิดีโอเพาะพันธุ์ปัญญา...</span>
             </div>
             <div class="loader-slow-tip">
-              <span>หากโหลดนานหรือติดสิทธิ์เบราว์เซอร์:</span>
-              <a class="loader-direct-link" target="_blank" rel="noopener noreferrer"
-                 href="https://script.google.com/macros/s/AKfycbw_r3P3RWt30hWST55YfoIxnRKo--g1A9u7vNo1RmBIraz4c_94yY17C2cft7Qk4JhVGw/exec">
-                เปิดในแท็บใหม่ ↗
-              </a>
+              <span>ใช้เวลานานกว่าปกติ:</span>
+              <button type="button" class="loader-retry-btn" data-retry="video">ลองโหลดใหม่</button>
             </div>
           </div>
           <div class="skeleton-bar-row" aria-hidden="true">
@@ -1387,11 +1146,8 @@
               <span class="loader-text">กำลังโหลดระบบตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop...</span>
             </div>
             <div class="loader-slow-tip">
-              <span>หากโหลดนานหรือติดสิทธิ์เบราว์เซอร์:</span>
-              <a class="loader-direct-link" target="_blank" rel="noopener noreferrer"
-                 href="https://script.google.com/macros/s/AKfycbxi1z9SyyYdf_iRQzljnu3zamNLwwa7k89QYlmIEGZSSI_RaXYhJWm-NIlNJdJLL0Qa/exec">
-                เปิดในแท็บใหม่ ↗
-              </a>
+              <span>ใช้เวลานานกว่าปกติ:</span>
+              <button type="button" class="loader-retry-btn" data-retry="cert_check">ลองโหลดใหม่</button>
             </div>
           </div>
           <div class="skeleton-cert-box" aria-hidden="true">
@@ -1413,80 +1169,6 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       Native Modal Dialog: About & Direct Links (closedby="any" + Safari fallback)
-       ======================================================================== -->
-  <dialog class="info-dialog" id="infoDialog" closedby="any" aria-labelledby="infoDialogTitle">
-    <div class="dialog-header">
-      <h2 class="dialog-title" id="infoDialogTitle">เกี่ยวกับ เพาะพันธุ์ปัญญา อะคาเดมี</h2>
-      <form method="dialog">
-        <button type="submit" class="dialog-close-btn" aria-label="ปิดหน้าต่าง">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
-          </svg>
-        </button>
-      </form>
-    </div>
-
-    <div class="dialog-body">
-      <p>
-        ศูนย์รวมสื่อการเรียนรู้โครงงานฐานวิจัย (Research-Based Learning) ของโครงการ
-        <strong>เพาะพันธุ์ปัญญา อะคาเดมี (KBank)</strong> ออกแบบใหม่ให้รองรับการใช้งานบนทุกอุปกรณ์
-        สลับเมนูได้ทันทีโดยไม่รีโหลดหน้าเว็บ และจดจำตำแหน่งเดิมในแต่ละเมนู
-      </p>
-
-      <div class="dialog-card-list">
-        <div class="dialog-menu-item">
-          <div>
-            <strong>1. หนังสืออ่านฟรี (E-Book)</strong>
-            <span>คลังหนังสืออิเล็กทรอนิกส์และเอกสารประกอบโครงงานฐานวิจัย</span>
-          </div>
-          <a class="dialog-direct-a" target="_blank" rel="noopener noreferrer"
-             href="https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec">เปิดตรง ↗</a>
-        </div>
-
-        <div class="dialog-menu-item">
-          <div>
-            <strong>2. คลังวิดีโอเพาะพันธุ์ปัญญา</strong>
-            <span>ชุดวิดีโอ Workshop การสอนและฝึกทักษะคิดเพื่อทำโครงงานฐานวิจัย</span>
-          </div>
-          <a class="dialog-direct-a" target="_blank" rel="noopener noreferrer"
-             href="https://script.google.com/macros/s/AKfycbw_r3P3RWt30hWST55YfoIxnRKo--g1A9u7vNo1RmBIraz4c_94yY17C2cft7Qk4JhVGw/exec">เปิดตรง ↗</a>
-        </div>
-
-        <div class="dialog-menu-item">
-          <div>
-            <strong>3. ตรวจสอบรายชื่อผู้เข้าร่วม Online Workshop</strong>
-            <span>ระบบค้นหาและตรวจสอบรายชื่อผู้เข้าร่วมกิจกรรมอบรมออนไลน์</span>
-          </div>
-          <a class="dialog-direct-a" target="_blank" rel="noopener noreferrer"
-             href="https://script.google.com/macros/s/AKfycbxi1z9SyyYdf_iRQzljnu3zamNLwwa7k89QYlmIEGZSSI_RaXYhJWm-NIlNJdJLL0Qa/exec">เปิดตรง ↗</a>
-        </div>
-      </div>
-
-      <div class="shortcut-grid" aria-label="คีย์ลัดการใช้งาน">
-        <span><kbd>Alt</kbd> + <kbd>1</kbd> หนังสืออ่านฟรี</span>
-        <span><kbd>Alt</kbd> + <kbd>2</kbd> คลังวิดีโอ</span>
-        <span><kbd>Alt</kbd> + <kbd>3</kbd> ตรวจสอบรายชื่อ</span>
-        <span><kbd>Alt</kbd> + <kbd>R</kbd> รีเฟรช</span>
-        <span><kbd>Alt</kbd> + <kbd>F</kbd> โหมดเต็มจอ</span>
-      </div>
-
-      <p style="font-size: 0.82rem; color: var(--ink-muted);">
-        คำแนะนำ: หากใช้งานผ่านโหมดไม่ระบุตัวตน (Incognito/Private) หรือ Safari ที่ปิดคุกกี้บุคคลที่สาม
-        แล้วเนื้อหาแสดงผลไม่ครบ สามารถกดปุ่ม <strong>“เปิดแท็บใหม่”</strong> มุมขวาบนของพื้นที่เนื้อหาได้ทันที
-      </p>
-    </div>
-
-    <div class="dialog-footer">
-      <span>เพาะพันธุ์ปัญญา อะคาเดมี · KBank</span>
-      <form method="dialog">
-        <button type="submit" class="dialog-ok-btn">เข้าใจแล้ว</button>
-      </form>
-    </div>
-  </dialog>
-
   <!-- Subtle Status Toast -->
   <div class="toast-status" id="toastStatus" role="status" aria-live="polite"></div>
 
@@ -1495,12 +1177,11 @@
       'use strict';
 
       /* ========================================================================
-         APP_CONFIG — แก้ไขลิงก์ Google Apps Script หรือเพิ่มโลโก้ไฟล์ภาพได้ตรงนี้
+         APP_CONFIG — ศูนย์รวมการตั้งค่าเว็บไซต์
          ======================================================================== */
       const APP_CONFIG = {
         siteName: 'เพาะพันธุ์ปัญญา อะคาเดมี',
-        // หากต้องการใช้ไฟล์โลโก้ภาพจริง (เช่น "./logo.png" บน GitHub Pages) ให้ใส่พาธที่นี่
-        logoUrl: '',
+        logoUrl: 'https://pppyacademy.github.io/main/pppyacademy_logo.png',
         defaultPage: 'e-book',
         slowLoadThresholdMs: 9000,
         pages: {
@@ -1509,7 +1190,7 @@
             aliases: ['ebook', 'books', 'home', ''],
             navLabel: 'หนังสืออ่านฟรี',
             heading: 'หนังสืออ่านฟรี',
-            subtitle: 'คลังหนังสืออิเล็กทรอนิกส์ (E-Book) โครงการเพาะพันธุ์ปัญญา และโครงงานฐานวิจัย',
+            subtitle: 'คลังหนังสืออิเล็กทรอนิกส์ (E-Book) โครงการเพาะพันธุ์ปัญญา',
             url: 'https://script.google.com/macros/s/AKfycbxIgGUapWO4ECUPZs08xVlPg7DpMpMkGPCnED3L5ItyG32luJBfTUGaq9R57FdTnUJe/exec',
             iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>`
           },
@@ -1535,6 +1216,10 @@
       };
 
       /* DOM References */
+      const rootEl = document.documentElement;
+      const themeColorMeta = document.getElementById('themeColorMeta');
+      const brandHomeLink = document.getElementById('brandHomeLink');
+      const brandLogoImg = document.getElementById('brandLogoImg');
       const navLinks = Array.from(document.querySelectorAll('.nav-link[data-page]'));
       const panels = new Map(
         Array.from(document.querySelectorAll('.app-panel[data-panel]'))
@@ -1543,32 +1228,26 @@
       const pageHeading = document.getElementById('pageHeading');
       const pageSubtitle = document.getElementById('pageSubtitle');
       const contextBadge = document.getElementById('contextBadge');
-      const externalLinkBtn = document.getElementById('externalLinkBtn');
       const reloadBtn = document.getElementById('reloadBtn');
-      const focusModeBtn = document.getElementById('focusModeBtn');
-      const focusBtnLabel = document.getElementById('focusBtnLabel');
-      const openInfoBtn = document.getElementById('openInfoBtn');
-      const infoDialog = document.getElementById('infoDialog');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeBtnLabel = document.getElementById('themeBtnLabel');
       const offlineBanner = document.getElementById('offlineBanner');
       const toastStatus = document.getElementById('toastStatus');
-      const brandHomeLink = document.getElementById('brandHomeLink');
-      const brandCustomImg = document.getElementById('brandCustomImg');
 
       /* Runtime State */
       let activePageId = null;
-      const initializedPages = new Set();
+      let currentTheme = rootEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const loadedThemeByPage = new Map(); // pageId -> theme it was loaded with
       const slowTimers = new Map();
       let toastTimer = null;
 
-      /* Optional Custom Logo Image Override */
-      if (APP_CONFIG.logoUrl && APP_CONFIG.logoUrl.trim()) {
-        brandCustomImg.src = APP_CONFIG.logoUrl.trim();
-        brandCustomImg.addEventListener('load', () => {
-          brandHomeLink.classList.add('has-custom-logo');
-        });
-      }
+      /* Logo Fallback */
+      brandLogoImg.src = APP_CONFIG.logoUrl;
+      brandLogoImg.addEventListener('error', () => {
+        brandHomeLink.classList.add('is-logo-fallback');
+      });
 
-      /* Helpers */
+      /* Toast Helper */
       function showToast(message) {
         toastStatus.textContent = message;
         toastStatus.classList.add('is-visible');
@@ -1578,6 +1257,65 @@
         }, 2200);
       }
 
+      /* Build Apps Script URL with theme sync parameter */
+      function buildIframeUrl(baseUrl, theme, bustCache = false) {
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const cachePart = bustCache ? `&_r=${Date.now()}` : '';
+        return `${baseUrl}${sep}theme=${encodeURIComponent(theme)}${cachePart}`;
+      }
+
+      /* Dark / Light Theme Management */
+      function syncThemeUI(theme) {
+        const isDark = theme === 'dark';
+        rootEl.setAttribute('data-theme', theme);
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeBtnLabel.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+        themeToggleBtn.title = isDark ? 'สลับเป็นโหมดสว่าง (Alt + D)' : 'สลับเป็นโหมดมืด (Alt + D)';
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', isDark ? '#161d17' : '#66bc45');
+        }
+      }
+
+      function setTheme(nextTheme, { persist = true, notify = true } = {}) {
+        currentTheme = nextTheme === 'dark' ? 'dark' : 'light';
+        syncThemeUI(currentTheme);
+
+        if (persist) {
+          try { localStorage.setItem('pppy_theme', currentTheme); } catch (e) {}
+        }
+
+        // Sync active iframe theme immediately (inactive loaded iframes will refresh lazily when revisited)
+        if (activePageId && loadedThemeByPage.get(activePageId) !== currentTheme) {
+          ensureIframeLoaded(activePageId, { forceReload: true });
+        }
+
+        if (notify) {
+          showToast(currentTheme === 'dark' ? 'เปลี่ยนเป็นโหมดมืดแล้ว' : 'เปลี่ยนเป็นโหมดสว่างแล้ว');
+        }
+      }
+
+      syncThemeUI(currentTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Follow OS color scheme changes automatically only if user hasn't explicitly saved a preference
+      if (window.matchMedia) {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const handleSystemThemeChange = (event) => {
+          try {
+            if (!localStorage.getItem('pppy_theme')) {
+              setTheme(event.matches ? 'dark' : 'light', { persist: false, notify: false });
+            }
+          } catch (e) {}
+        };
+        if (typeof mediaQuery.addEventListener === 'function') {
+          mediaQuery.addEventListener('change', handleSystemThemeChange);
+        }
+      }
+
+      /* Page Resolution & Iframe Lifecycle */
       function resolvePageId(rawHash) {
         const cleaned = (rawHash || '')
           .replace(/^#\/?/, '')
@@ -1617,7 +1355,7 @@
         if (loader) loader.classList.remove('is-slow');
       }
 
-      function ensureIframeLoaded(pageId, forceReload = false) {
+      function ensureIframeLoaded(pageId, { forceReload = false } = {}) {
         const page = APP_CONFIG.pages[pageId];
         const iframe = document.getElementById(`iframe-${pageId}`);
         if (!page || !iframe) return;
@@ -1631,17 +1369,13 @@
           iframe.dataset.boundLoad = 'true';
         }
 
-        if (!initializedPages.has(pageId) || forceReload) {
-          initializedPages.add(pageId);
-          startLoadWatch(pageId);
+        const loadedTheme = loadedThemeByPage.get(pageId);
+        const needsThemeSync = loadedTheme !== currentTheme;
 
-          if (forceReload) {
-            // Bust browser iframe cache cleanly on manual reload
-            const sep = page.url.includes('?') ? '&' : '?';
-            iframe.src = `${page.url}${sep}_reload=${Date.now()}`;
-          } else {
-            iframe.src = page.url;
-          }
+        if (!loadedTheme || forceReload || needsThemeSync) {
+          loadedThemeByPage.set(pageId, currentTheme);
+          startLoadWatch(pageId);
+          iframe.src = buildIframeUrl(page.url, currentTheme, forceReload);
         }
       }
 
@@ -1652,48 +1386,37 @@
 
         activePageId = targetId;
 
-        // 1. Update semantic navigation current-page state
         for (const link of navLinks) {
-          const isCurrent = link.dataset.page === targetId;
-          if (isCurrent) {
+          if (link.dataset.page === targetId) {
             link.setAttribute('aria-current', 'page');
           } else {
             link.removeAttribute('aria-current');
           }
         }
 
-        // 2. Toggle persistent keep-alive panels
         for (const [id, panel] of panels.entries()) {
-          const isTarget = id === targetId;
-          panel.hidden = !isTarget;
+          panel.hidden = id !== targetId;
         }
 
-        // 3. Update contextual header & metadata
         pageHeading.textContent = page.heading;
         pageSubtitle.textContent = page.subtitle;
         contextBadge.innerHTML = page.iconSvg;
-        externalLinkBtn.href = page.url;
         document.title = `${page.heading} | ${APP_CONFIG.siteName}`;
 
-        // 4. Sync URL hash for bookmarking / direct sharing on GitHub Pages
         const targetHash = `#${targetId}`;
         if (updateHash && window.location.hash !== targetHash) {
           history.replaceState(null, '', targetHash);
         }
 
-        // 5. Lazy-load Apps Script iframe on first visit (keeps state alive afterward)
-        ensureIframeLoaded(targetId, false);
+        ensureIframeLoaded(targetId, { forceReload: false });
       }
 
-      /* Navigation Clicks */
+      /* Navigation & Utility Events */
       for (const link of navLinks) {
         link.addEventListener('click', (event) => {
           event.preventDefault();
           const pageId = link.dataset.page;
-          if (pageId === activePageId) {
-            showToast(`กำลังแสดงหน้า ${APP_CONFIG.pages[pageId].navLabel}`);
-            return;
-          }
+          if (pageId === activePageId) return;
           activatePage(pageId, { updateHash: true });
         });
       }
@@ -1703,7 +1426,6 @@
         activatePage(APP_CONFIG.defaultPage, { updateHash: true });
       });
 
-      /* Hash Routing (Back/Forward & Direct Deep Links like #video or #cert_check) */
       window.addEventListener('hashchange', () => {
         const nextId = resolvePageId(window.location.hash);
         if (nextId !== activePageId) {
@@ -1711,52 +1433,23 @@
         }
       });
 
-      /* Reload Active Panel */
       reloadBtn.addEventListener('click', () => {
         if (!activePageId) return;
         reloadBtn.classList.add('is-spinning');
-        ensureIframeLoaded(activePageId, true);
+        ensureIframeLoaded(activePageId, { forceReload: true });
         showToast(`กำลังโหลด ${APP_CONFIG.pages[activePageId].navLabel} ใหม่...`);
         setTimeout(() => reloadBtn.classList.remove('is-spinning'), 900);
       });
 
-      /* Focus Mode Toggle (Maximizes reading/watching area) */
-      function toggleFocusMode(forceState) {
-        const next = typeof forceState === 'boolean'
-          ? forceState
-          : !document.body.classList.contains('is-focus-mode');
-
-        document.body.classList.toggle('is-focus-mode', next);
-        focusModeBtn.classList.toggle('is-active', next);
-        focusModeBtn.setAttribute('aria-pressed', String(next));
-        focusBtnLabel.textContent = next ? 'ปกติ' : 'เต็มจอ';
-        showToast(next ? 'เปิดโหมดเต็มจอ (ขยายพื้นที่แสดงผล)' : 'กลับสู่โหมดแสดงผลปกติ');
-      }
-
-      focusModeBtn.addEventListener('click', () => toggleFocusMode());
-
-      /* Info Dialog — Native showModal() + Light-Dismiss Fallback for Safari */
-      openInfoBtn.addEventListener('click', () => {
-        if (typeof infoDialog.showModal === 'function') {
-          infoDialog.showModal();
-        }
+      // Retry buttons inside slow-load banners
+      document.querySelectorAll('[data-retry]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-retry');
+          if (target) ensureIframeLoaded(target, { forceReload: true });
+        });
       });
 
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
-        infoDialog.addEventListener('click', (event) => {
-          if (event.target !== infoDialog) return;
-          const rect = infoDialog.getBoundingClientRect();
-          const isInside = (
-            rect.top <= event.clientY &&
-            event.clientY <= rect.top + rect.height &&
-            rect.left <= event.clientX &&
-            event.clientX <= rect.left + rect.width
-          );
-          if (!isInside) infoDialog.close();
-        });
-      }
-
-      /* Keyboard Shortcuts (Alt+1/2/3, Alt+R, Alt+F) */
+      /* Keyboard Shortcuts (Alt+1/2/3, Alt+R, Alt+D) */
       window.addEventListener('keydown', (event) => {
         if (!event.altKey || event.ctrlKey || event.metaKey) return;
         const key = event.key.toLowerCase();
@@ -1772,13 +1465,13 @@
         } else if (key === 'r') {
           event.preventDefault();
           reloadBtn.click();
-        } else if (key === 'f') {
+        } else if (key === 'd') {
           event.preventDefault();
-          toggleFocusMode();
+          setTheme(currentTheme === 'dark' ? 'light' : 'dark');
         }
       });
 
-      /* Network Status Monitoring */
+      /* Network Status */
       function syncOnlineStatus() {
         offlineBanner.classList.toggle('is-visible', !navigator.onLine);
       }
